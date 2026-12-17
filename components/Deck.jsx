@@ -72,6 +72,14 @@ export default function Deck() {
 
   const Slide = slides[index];
 
+  // Feed the pointer position (in 1600 × 900 canvas units) to the slide's
+  // spotlight layer, so the light follows the cursor.
+  const onPointerMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    e.currentTarget.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  };
+
   return (
     <div className="deck" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <div className="stage" ref={stageRef}>
@@ -79,8 +87,9 @@ export default function Deck() {
           className="canvas"
           style={{ width: W, height: H, transform: `scale(${scale})`, opacity: scale ? 1 : 0 }}
           aria-live="polite"
+          onPointerMove={onPointerMove}
         >
-          <Slide n={index + 1} total={total} />
+          <Slide key={index} n={index + 1} total={total} />
         </div>
       </div>
 

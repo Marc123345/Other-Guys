@@ -203,3 +203,107 @@ ol, ul { list-style: none; }
 /* ---------- Embeds ---------- */
 .embed { width: 100%; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #000; }
 .embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* =====================================================================
+   High Technology restyle (template: high-technology-google-slide, Dec 2026)
+   Pure black, large soft light bleeding in from the edges, light-weight
+   Instrument Sans headings with an accent on the last words, glass cards.
+   Blue swapped for the RoofCoat gold. "Alive": drifting glows, a cursor
+   spotlight, staggered entrances, count-up numbers, blur-fade between slides.
+   ===================================================================== */
+:root {
+  --bg: #050505;
+  --card: rgba(255, 255, 255, .035);
+  --line: rgba(255, 255, 255, .09);
+  --body: #c9c9ce;
+  --muted: #8e8e95;
+  --font: var(--font-instrument), "Helvetica Neue", Arial, system-ui, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+html, body { background: #000; }
+.canvas { box-shadow: none; }
+.controls button:hover:not(:disabled) { box-shadow: 0 0 18px rgba(234,179,8,.35); }
+
+.slide { background-color: var(--bg); padding: 46px 96px 0; animation: slide-in .7s var(--ease) backwards; isolation: isolate; }
+@keyframes slide-in { from { opacity: 0; filter: blur(14px); transform: scale(1.015); } to { opacity: 1; filter: none; transform: none; } }
+
+/* Glow: three drifting light blobs + a cursor spotlight, behind everything */
+.glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.glow i { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
+.glow i:nth-child(1) { width: 1100px; height: 900px; background: radial-gradient(closest-side, rgba(234,179,8,.55), rgba(180,110,6,.22) 55%, transparent); animation: drift-a 19s ease-in-out infinite alternate; }
+.glow i:nth-child(2) { width: 700px; height: 600px; background: radial-gradient(closest-side, rgba(245,158,11,.32), transparent 70%); animation: drift-b 23s ease-in-out infinite alternate; }
+.glow i:nth-child(3) { width: 520px; height: 420px; background: radial-gradient(closest-side, rgba(255,236,170,.14), transparent 70%); animation: drift-c 27s ease-in-out infinite alternate; }
+.glow .spot { position: absolute; inset: 0; background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 70%), rgba(234,179,8,.10), transparent 60%); transition: background .2s; }
+/* where the light sits, one of four per slide */
+.g0 i:nth-child(1) { right: -380px; bottom: -420px; } .g0 i:nth-child(2) { right: 180px; bottom: -260px; } .g0 i:nth-child(3) { right: -100px; top: 120px; }
+.g1 i:nth-child(1) { left: -420px; bottom: -440px; }  .g1 i:nth-child(2) { left: 260px; bottom: -300px; }  .g1 i:nth-child(3) { left: -60px; top: 200px; }
+.g2 i:nth-child(1) { right: -360px; top: -460px; }    .g2 i:nth-child(2) { right: 240px; top: -320px; }    .g2 i:nth-child(3) { right: 40px; bottom: -120px; }
+.g3 i:nth-child(1) { left: 250px; bottom: -560px; }   .g3 i:nth-child(2) { right: -200px; bottom: -300px; } .g3 i:nth-child(3) { left: -160px; bottom: -80px; }
+@keyframes drift-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(-120px, -70px) scale(1.12); } }
+@keyframes drift-b { from { transform: translate(0, 0) scale(.95); } to { transform: translate(140px, -90px) scale(1.15); } }
+@keyframes drift-c { from { transform: translate(0, 0); opacity: .6; } to { transform: translate(-90px, 60px); opacity: 1; } }
+
+/* Header row: section label left, logo right (as in the template) */
+.top { display: flex; justify-content: space-between; align-items: center; }
+.eyebrow { color: rgba(255,255,255,.88); font-size: 20px; font-weight: 500; letter-spacing: .01em; text-transform: none; gap: 10px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.top .brand > span { font-size: 22px; font-weight: 600; }
+
+.title { margin-top: 34px; font-size: 68px; font-weight: 500; letter-spacing: -.035em; line-height: 1.04; max-width: 1408px; }
+.accent { color: var(--gold); background: linear-gradient(100deg, #f5c518 0%, #eab308 35%, #ffe08a 50%, #eab308 65%, #c8930a 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sheen 6s ease-in-out infinite; }
+@keyframes sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+.foot { border-top: 0; padding-top: 0; bottom: 26px; justify-content: flex-end; font-size: 16px; }
+.foot .page { letter-spacing: .12em; }
+.note { color: var(--muted); }
+
+/* Glass cards */
+.card { background: linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.018) 55%, rgba(255,255,255,.01)); border: 1px solid var(--line); border-radius: 16px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: transform .5s var(--ease), border-color .4s, box-shadow .4s; }
+.card:hover { transform: translateY(-4px); border-color: rgba(234,179,8,.35); box-shadow: 0 18px 50px -20px rgba(234,179,8,.35); }
+.card h3 { font-weight: 600; letter-spacing: -.015em; }
+.card-wide, .card-gold, .price-main, .callout, .total { background: linear-gradient(155deg, rgba(234,179,8,.42), rgba(150,95,6,.22) 45%, rgba(255,255,255,.02) 100%); border-color: rgba(234,179,8,.45); }
+.card-wide .big, .huge, .callout .big { color: #fff; }
+.big { font-weight: 400; letter-spacing: -.045em; }
+.huge { font-weight: 400; letter-spacing: -.06em; text-shadow: 0 0 60px rgba(234,179,8,.45); }
+.ghost { color: #fff; opacity: .12; font-weight: 500; }
+.total strong, .price-side strong { font-weight: 500; letter-spacing: -.03em; }
+.pills span { background: rgba(255,255,255,.03); border-color: var(--line); font-weight: 500; }
+.table td { font-weight: 500; }
+.badge { box-shadow: 0 0 14px rgba(234,179,8,.25); }
+.badge.t1 { box-shadow: 0 0 22px rgba(234,179,8,.6); }
+.map { box-shadow: 0 30px 80px -30px rgba(234,179,8,.35); border: 1px solid var(--line); }
+.phase .dot { box-shadow: 0 0 0 6px var(--bg), 0 0 18px var(--gold); }
+.timeline::before { background: linear-gradient(90deg, var(--gold), rgba(234,179,8,.1)); transform-origin: left; animation: grow 1.4s .3s var(--ease) both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.cover::before { background: linear-gradient(90deg, rgba(5,5,5,.94) 0%, rgba(5,5,5,.6) 60%, rgba(5,5,5,.25)); z-index: -1; }
+.cover h1 { font-weight: 500; letter-spacing: -.04em; font-size: 84px; }
+.closing::before { background: linear-gradient(180deg, rgba(5,5,5,.7), rgba(5,5,5,.92)); z-index: -1; }
+.cover > .glow, .closing > .glow { z-index: -1; position: absolute; }
+.contact { background: linear-gradient(165deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); }
+.fbad { box-shadow: 0 30px 70px -30px rgba(234,179,8,.45); transition: transform .5s var(--ease); }
+.fbad:hover { transform: translateY(-6px); }
+
+/* Staggered entrance: things rise in one after another */
+.top, .title, .slide > p, .cover-body, .cover-meta, .cover-logo, .markets-wrap > .map,
+.grid-2 > *, .grid-3 > *, .grid-4 > *, .market-list > li, .timeline > .phase, .table tr,
+.ticks li, .next li, .pricing > .card, .price-side > *, .ads > *, .total, .pills, .callout, .contact, .closing-grid > * {
+  animation: rise .9s var(--ease) backwards;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.top { animation-delay: .05s; } .title, .cover-body { animation-delay: .14s; } .slide > p, .cover-meta { animation-delay: .5s; }
+.total, .callout { animation-delay: .55s; } .pills { animation-delay: .65s; }
+:is(.grid-2, .grid-3, .grid-4, .market-list, .timeline, .ticks, .next, .price-side, .ads, .closing-grid, tbody) > :nth-child(1) { animation-delay: .24s; }
+:is(.grid-2, .grid-3, .grid-4, .market-list, .timeline, .ticks, .next, .price-side, .ads, .closing-grid, tbody) > :nth-child(2) { animation-delay: .32s; }
+:is(.grid-2, .grid-3, .grid-4, .market-list, .timeline, .ticks, .next, .price-side, .ads, .closing-grid, tbody) > :nth-child(3) { animation-delay: .40s; }
+:is(.grid-2, .grid-3, .grid-4, .market-list, .timeline, .ticks, .next, .price-side, .ads, .closing-grid, tbody) > :nth-child(4) { animation-delay: .48s; }
+:is(.grid-2, .grid-3, .grid-4, .market-list, .timeline, .ticks, .next, .price-side, .ads, .closing-grid, tbody) > :nth-child(5) { animation-delay: .56s; }
+:is(.grid-2, .grid-3, .grid-4, .market-list, .timeline, .ticks, .next, .price-side, .ads, .closing-grid, tbody) > :nth-child(6) { animation-delay: .64s; }
+:is(.grid-2, .grid-3, .grid-4, .market-list, .timeline, .ticks, .next, .price-side, .ads, .closing-grid, tbody) > :nth-child(7) { animation-delay: .72s; }
+:is(.grid-2, .grid-3, .grid-4, .market-list, .timeline, .ticks, .next, .price-side, .ads, .closing-grid, tbody) > :nth-child(n+8) { animation-delay: .8s; }
+.markets-wrap > .map { animation-delay: .2s; }
+.pricing > .card { animation-delay: .24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide *, .glow i, .accent, .eyebrow::before { animation: none !important; transition: none !important; }
+}

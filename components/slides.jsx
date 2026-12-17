@@ -2,15 +2,8 @@
 // Edit copy here. To embed something, import Embed and drop it into any slide.
 // import Embed from "./Embed";
 import AdVideo from "./AdVideo";
-import Count from "./Count";
 
-// Gold accent for the last words of a title, as in the High Technology template.
-const A = ({ children }) => <span className="accent">{children}</span>;
 
-// Drifting glow layers behind each slide; `v` picks where the light sits.
-const Glow = ({ v = 0 }) => (
-  <div className={`glow g${v}`} aria-hidden="true"><i /><i /><i /><span className="spot" /></div>
-);
 
 const Arrow = () => (
   <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
@@ -29,7 +22,6 @@ const Logo = ({ size = 44, className = "" }) => (
 function Frame({ n, total, eyebrow, title, children, className = "" }) {
   return (
     <section className={`slide ${className}`}>
-      <Glow v={n % 4} />
       <header className="top">
         <p className="eyebrow">{eyebrow}</p>
         <Logo size={30} className="brand" />
@@ -47,10 +39,9 @@ function Frame({ n, total, eyebrow, title, children, className = "" }) {
 function Cover() {
   return (
     <section className="slide cover" style={{ backgroundImage: "url(/img/cover.jpg)" }}>
-      <Glow v={1} />
       <Logo size={64} className="cover-logo" />
       <div className="cover-body">
-        <h1>Commercial roof restoration inquiries for <A>The Other Guys Construction.</A></h1>
+        <h1>Commercial roof restoration inquiries for The Other Guys Construction.</h1>
         <p className="lead">Pricing and expectations for western Illinois, southeast Iowa and northeast Missouri, prepared for Shane.</p>
       </div>
       <div className="cover-meta">
@@ -69,19 +60,19 @@ function Asked(p) {
     ["03", "20–50", "Inquiries a month per market."],
   ];
   return (
-    <Frame {...p} eyebrow="What you asked for" title={<>Pricing and expectations, <A>up front.</A></>}>
+    <Frame {...p} eyebrow="What you asked for" title="Pricing and expectations, up front.">
       <div className="grid-3 stats">
         {cards.map(([num, big, text], i) => (
           <div className={`card ${i === 0 ? "card-wide" : ""}`} key={num}>
             <span className="ghost">{num}</span>
-            <strong className="big"><Count>{big}</Count></strong>
+            <strong className="big">{big}</strong>
             <p>{text}</p>
           </div>
         ))}
       </div>
       <div className="total">
         <span className="total-label">Together</span>
-        <strong><Count>~$3,000 a month</Count></strong>
+        <strong>~$3,000 a month</strong>
         <span className="total-math">$1,500 to us + about $1,500 in ad spend (~$50 a day). All-in for one market.</span>
       </div>
       <div className="pills">
@@ -102,7 +93,7 @@ function Ads(p) {
     { src: "/ads/ad-3.mp4", poster: "/ads/ad-3.jpg", label: "Before you replace it", text: "Save 30% on cooling costs. Stop leaks for good. No full replacement needed.", headline: "Coat It Before You Replace It", cta: "Learn More" },
   ];
   return (
-    <Frame {...p} eyebrow="What the ads look like" title={<>Video ads from our <A>roof coating campaigns.</A></>} className="ads-slide">
+    <Frame {...p} eyebrow="What the ads look like" title="Video ads from our roof coating campaigns." className="ads-slide">
       <div className="ads">{ads.map((a) => <AdVideo key={a.src} {...a} />)}</div>
       <p className="ads-note"><strong>Run on Facebook, Instagram and YouTube.</strong> Click an ad to play it with sound. These are example ads: the savings and warranty terms are illustrations, and your campaign is written for The Other Guys Construction, your coating, your counties and your warranty.</p>
     </Frame>
@@ -118,7 +109,7 @@ function HowItWorks(p) {
     ["It lands on your phone", "In the LeadConnector app, with an instant text back to the owner."],
   ];
   return (
-    <Frame {...p} eyebrow="How it works" title={<>How an inquiry reaches <A>your phone.</A></>}>
+    <Frame {...p} eyebrow="How it works" title="How an inquiry reaches your phone.">
       <ol className="grid-4 steps">
         {steps.map(([h, t], i) => (
           <li className="card" key={h}>
@@ -146,7 +137,7 @@ function Markets(p) {
     ["Jacksonville & Mount Sterling", "Tier 3", "35–67 mi. Dot Foods campus, industrial.", "t3"],
   ];
   return (
-    <Frame {...p} eyebrow="Your markets" title={<>Where the commercial <A>roofs are.</A></>} className="markets">
+    <Frame {...p} eyebrow="Your markets" title="Where the commercial roofs are." className="markets">
       <div className="markets-wrap">
         <img src="/img/tri-state-map.svg" alt="Map of western Illinois, southeast Iowa and northeast Missouri around Carthage, with the seven target markets numbered" className="map" />
         <ol className="market-list">
@@ -179,7 +170,7 @@ function First30(p) {
     ["Day 30", "Review", "Inquiries, evaluations booked and proposals out. You decide whether to carry on."],
   ];
   return (
-    <Frame {...p} eyebrow="What to expect" title={<>Your first <A>30 days.</A></>}>
+    <Frame {...p} eyebrow="What to expect" title="Your first 30 days.">
       <div className="timeline">
         {phases.map(([when, h, t]) => (
           <div className="phase" key={when}>
@@ -191,7 +182,7 @@ function First30(p) {
         ))}
       </div>
       <div className="callout">
-        <strong className="big"><Count>20 to 50</Count></strong>
+        <strong className="big">20 to 50</strong>
         <div><b>inquiries a month per market</b><p>Inquiries, never jobs. Markets vary, and we do not guarantee a count.</p></div>
       </div>
     </Frame>
@@ -206,7 +197,7 @@ function OneJob(p) {
     ["75,000 sq ft", "$375,000", "$150,000", "50 months"],
   ];
   return (
-    <Frame {...p} eyebrow="What one job covers" title={<>What one restoration <A>job covers.</A></>}>
+    <Frame {...p} eyebrow="What one job covers" title="What one restoration job covers.">
       <table className="table">
         <thead><tr><th>Roof size</th><th>Job value</th><th>Gross profit at 40%</th><th>Covers</th></tr></thead>
         <tbody>
@@ -228,7 +219,7 @@ function Included(p) {
     ["Turning leads into jobs", ["LeadConnector CRM on your phone", "An instant text back to every new lead", "Missed-call text back", "Automated follow-up sequences", "Sales training and call scripts"]],
   ];
   return (
-    <Frame {...p} eyebrow="What is included" title={<>What <A>$1,500 a month</A> covers.</>}>
+    <Frame {...p} eyebrow="What is included" title="What $1,500 a month covers.">
       <div className="grid-2">
         {cols.map(([h, items]) => (
           <div className="card" key={h}>
@@ -248,7 +239,7 @@ function Together(p) {
     ["From The Other Guys Construction", ["Call every new lead within five minutes", "Follow up at least three times", "Update each lead's stage in LeadConnector", "Leave a note on every lead"]],
   ];
   return (
-    <Frame {...p} eyebrow="Working together" title={<>How we work <A>together.</A></>}>
+    <Frame {...p} eyebrow="Working together" title="How we work together.">
       <div className="grid-2">
         {cols.map(([h, items], i) => (
           <div className={`card ${i === 1 ? "card-gold" : ""}`} key={h}>
@@ -273,7 +264,7 @@ function SideBySide(p) {
     ["Monthly cost", "$2,000 to $5,000 plus ad spend", "$1,500, plus about $50 a day in ad spend"],
   ];
   return (
-    <Frame {...p} eyebrow="Side by side" title={<>Us against a <A>generalist agency.</A></>}>
+    <Frame {...p} eyebrow="Side by side" title="Us against a generalist agency.">
       <table className="table compare">
         <thead><tr><th /><th>A generalist agency</th><th className="us">RoofCoat Leads</th></tr></thead>
         <tbody>
@@ -296,7 +287,7 @@ function Complimentary(p) {
     ["Graphic design", "Graphics for your social posts and sales material, made by our creative team."],
   ];
   return (
-    <Frame {...p} eyebrow="At no extra cost" title={<>Complimentary services, <A>included.</A></>}>
+    <Frame {...p} eyebrow="At no extra cost" title="Complimentary services, included.">
       <div className="grid-4 steps">
         {items.map(([h, t], i) => (
           <div className="card" key={h}>
@@ -314,10 +305,10 @@ function Complimentary(p) {
 /* 12 — Pricing */
 function Pricing(p) {
   return (
-    <Frame {...p} eyebrow="Pricing" title={<>Pricing for <A>The Other Guys Construction.</A></>}>
+    <Frame {...p} eyebrow="Pricing" title="Pricing for The Other Guys Construction.">
       <div className="pricing">
         <div className="card price-main">
-          <strong className="huge"><Count>$1,500</Count></strong>
+          <strong className="huge">$1,500</strong>
           <span>a month to us</span>
           <p className="tag">Month to month · Cancel any time</p>
         </div>
@@ -341,7 +332,7 @@ function References(p) {
     ["Ron", "Buildco Contracting", "248 875 3263"],
   ];
   return (
-    <Frame {...p} eyebrow="References" title={<>Contractors <A>you can call.</A></>}>
+    <Frame {...p} eyebrow="References" title="Contractors you can call.">
       <p className="body">Each of these contractors is on the system. Call any of them and say Marc gave you the number.</p>
       <div className="grid-4 refs">
         {refs.map(([name, co, tel], i) => (
@@ -367,12 +358,11 @@ function NextSteps({ n, total }) {
   ];
   return (
     <section className="slide closing" style={{ backgroundImage: "url(/img/closing.jpg)" }}>
-      <Glow v={2} />
       <header className="top">
         <p className="eyebrow">Next steps</p>
         <Logo size={30} className="brand" />
       </header>
-      <h2 className="title">Four steps to your <A>first inquiries.</A></h2>
+      <h2 className="title">Four steps to your first inquiries.</h2>
       <div className="closing-grid">
         <ol className="next">
           {steps.map((t, i) => (
